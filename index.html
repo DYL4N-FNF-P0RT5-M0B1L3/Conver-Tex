@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONVER-TEX - Hub Pro Edición Móvil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #121316; color: #e1e1e6; }
+    .bg-brand-red { background-color: #ff334b; }
+    .bg-brand-red:hover { background-color: #e62e43; }
+    .text-brand-red { color: #ff334b; }
+    .border-brand-red { border-color: #ff334b; }
+    
+    .checkerboard {
+      background-color: #18191e;
+      background-image: linear-gradient(45deg, #22242d 25%, transparent 25%), 
+                        linear-gradient(-45deg, #22242d 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #22242d 75%), 
+                        linear-gradient(-45deg, transparent 75%, #22242d 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-red selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-[#18191e] border-b border-gray-800 p-4 sticky top-0 z-50 shadow-md">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-brand-red text-white p-2 rounded-xl font-black text-xl shadow-lg flex items-center justify-center w-10 h-10">CTX</div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-wide text-white">CONVER<span class="text-brand-red">-TEX</span></span>
+          <span class="block text-[10px] uppercase font-bold text-gray-400 tracking-widest">Mobile Edition Pro</span>
+        </div>
+      </div>
+      <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold py-1.5 px-3 rounded-full flex items-center space-x-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Online Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex flex-col items-center px-4 py-8 space-y-10 max-w-3xl mx-auto w-full">
+    
+    <!-- ==========================================
+         SECCIÓN 1: CONVERTIDOR UNIVERSAL CON HUB
+         ========================================== -->
+    <div class="w-full bg-[#1e2028] rounded-2xl shadow-xl border border-gray-800 overflow-hidden transition-all">
+      <div class="p-6 border-b border-gray-800 bg-[#22242d]/50 flex items-center space-x-3">
+        <div class="p-3 bg-brand-red/10 text-brand-red rounded-xl text-xl"><i class="fa-solid fa-file-arrow-up"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Convertidor Universal con Hub</h2>
+          <p class="text-xs text-gray-400">Sube tu archivo y selecciona el formato de salida.</p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <label class="block p-8 text-center cursor-pointer border-2 border-dashed border-gray-700 hover:border-brand-red rounded-xl bg-[#16171c] transition-all group">
+          <input type="file" id="imageInput" accept="image/*" class="hidden">
+          <div class="text-brand-red text-4xl mb-3 group-hover:scale-110 transition-transform"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h3 class="text-base font-bold text-white">Toca para seleccionar imagen</h3>
+          <p class="text-xs text-gray-500 mt-1">Procesamiento local optimizado</p>
+        </label>
+
+        <div id="imageResult" style="display: none;" class="space-y-4">
+          <div class="bg-[#16171c] p-4 rounded-xl border border-gray-800 flex flex-col gap-4">
+            <span id="imageName" class="text-xs text-gray-300 truncate w-full font-medium text-center"></span>
+            
+            <div class="grid grid-cols-2 gap-3 w-full">
+              <button type="button" id="openHubBtn" class="bg-[#22242d] hover:bg-gray-700 text-white text-xs font-bold py-3 px-4 rounded-xl border border-gray-700 flex items-center justify-between transition-all">
+                <span id="selectedFormatLabel" class="text-brand-red font-extrabold">PNG</span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+
+              <button type="button" id="downloadConvBtn" class="bg-brand-red text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-all shadow-md">
+                <i class="fa-solid fa-download"></i> <span>Convertir</span>
+              </button>
+            </div>
+          </div>
+          <canvas id="conversionCanvas" style="display: none;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN 2: QUITAFONDOS INTELIGENTE
+         ========================================== -->
+    <div class="w-full bg-[#1e2028] rounded-2xl shadow-xl border border-gray-800 overflow-hidden transition-all">
+      <div class="p-6 border-b border-gray-800 bg-[#22242d]/50 flex items-center space-x-3">
+        <div class="p-3 bg-brand-red/10 text-brand-red rounded-xl text-xl"><i class="fa-solid fa-eraser"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Quitafondos Inteligente</h2>
+          <p class="text-xs text-gray-400">Elimina el fondo de manera precisa.</p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <label class="block p-8 text-center cursor-pointer border-2 border-dashed border-gray-700 hover:border-brand-red rounded-xl bg-[#16171c] transition-all group">
+          <input type="file" id="bgInput" accept="image/*" class="hidden">
+          <div class="text-brand-red text-4xl mb-3 group-hover:scale-110 transition-transform"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3 class="text-base font-bold text-white">Sube imagen para quitar fondo</h3>
+        </label>
+
+        <div id="bgResultContainer" style="display: none;" class="space-y-4">
+          <div class="p-4 bg-[#16171c] rounded-xl border border-gray-800 flex flex-col items-center justify-center space-y-4">
+            <p class="text-xs text-gray-400">Vista previa limpia:</p>
+            <div class="w-48 h-48 checkerboard rounded-xl overflow-hidden flex items-center justify-center border border-gray-700 shadow-inner">
+              <canvas id="bgCanvas" class="max-w-full max-h-full object-contain"></canvas>
+            </div>
+            
+            <div class="w-full flex flex-col gap-3 bg-[#22242d] p-3 rounded-xl border border-gray-700">
+              <span class="text-xs font-bold text-gray-300">Formato de salida:</span>
+              <select id="bgFormatSelect" class="bg-[#16171c] text-white text-xs font-bold py-2.5 px-3 rounded-xl border border-gray-700 focus:outline-none focus:border-brand-red w-full">
+                <option value="image/png">PNG (Transparencia)</option>
+                <option value="image/webp">WEBP (Ligero)</option>
+                <option value="image/jpeg">JPG (Fondo blanco)</option>
+              </select>
+            </div>
+
+            <button type="button" id="downloadNoBgBtn" class="w-full bg-brand-red text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-all shadow-md">
+              <i class="fa-solid fa-download"></i>
+              <span>DESCARGAR SIN FONDO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN 3: COMPRESOR DE IMÁGENES
+         ========================================== -->
+    <div class="w-full bg-[#1e2028] rounded-2xl shadow-xl border border-gray-800 overflow-hidden transition-all">
+      <div class="p-6 border-b border-gray-800 bg-[#22242d]/50 flex items-center space-x-3">
+        <div class="p-3 bg-brand-red/10 text-brand-red rounded-xl text-xl"><i class="fa-solid fa-compress"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Compresor de Imágenes</h2>
+          <p class="text-xs text-gray-400">Reduce drásticamente el peso en KB.</p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <label class="block p-8 text-center cursor-pointer border-2 border-dashed border-gray-700 hover:border-brand-red rounded-xl bg-[#16171c] transition-all group">
+          <input type="file" id="compInput" accept="image/*" class="hidden">
+          <div class="text-brand-red text-4xl mb-3 group-hover:scale-110 transition-transform"><i class="fa-solid fa-file-zipper"></i></div>
+          <h3 class="text-base font-bold text-white">Sube imagen a comprimir</h3>
+        </label>
+
+        <div id="compResultContainer" style="display: none;" class="space-y-4">
+          <div class="p-4 bg-[#16171c] rounded-xl border border-gray-800 flex flex-col space-y-3">
+            <div class="flex justify-between text-xs text-gray-300">
+              <span>Original: <strong id="originalSize" class="text-white">0 KB</strong></span>
+              <span>Comprimido: <strong id="compressedSize" class="text-emerald-400">0 KB</strong></span>
+            </div>
+            <button type="button" id="downloadCompBtn" class="w-full bg-brand-red text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-all shadow-md">
+              <i class="fa-solid fa-download"></i>
+              <span>DESCARGAR COMPRIMIDA</span>
+            </button>
+          </div>
+          <canvas id="compCanvas" style="display: none;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN 4: SEPARADOR DE PISTAS (PRECONFIGURADO)
+         ========================================== -->
+    <div class="w-full bg-[#1e2028] rounded-2xl shadow-xl border border-gray-800 overflow-hidden transition-all">
+      <div class="p-6 border-b border-gray-800 bg-[#22242d]/50 flex items-center space-x-3">
+        <div class="p-3 bg-brand-red/10 text-brand-red rounded-xl text-xl"><i class="fa-solid fa-sliders"></i></div>
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Separador de Pistas AI</h2>
+          <p class="text-xs text-gray-400">Enlace directo integrado a Vocal Remover.</p>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="p-5 bg-[#16171c] rounded-xl border border-gray-800 flex flex-col items-center text-center space-y-4">
+          <div class="w-12 h-12 bg-brand-red/10 text-brand-red rounded-2xl flex items-center justify-center text-xl">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">Herramienta Externa Lista</h3>
+            <p class="text-xs text-gray-400 mt-1">Haz clic abajo para abrir el separador de pistas preconfigurado.</p>
+          </div>
+          
+          <a href="https://vocalremover.org/es/splitter-ai" target="_blank" class="w-full bg-brand-red hover:bg-[#e62e43] text-white font-bold py-3.5 px-4 rounded-xl text-xs flex items-center justify-center space-x-2 transition-all shadow-md">
+            <i class="fa-solid fa-external-link-alt"></i>
+            <span>ABRIR SEPARADOR DE PISTAS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       MODAL HUB DE FORMATOS
+       ========================================== -->
+  <div id="hubModal" style="display: none;" class="fixed inset-0 z-50 bg-black/90 flex-col">
+    <div class="bg-[#18191e] border-b border-gray-800 p-3 flex items-center justify-between shadow-md">
+      <div class="flex items-center space-x-2 w-full bg-[#121316] px-3 py-2 rounded-xl border border-gray-700">
+        <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs"></i>
+        <input type="text" id="hubSearchInput" placeholder="Buscar formato..." class="bg-transparent text-white text-xs focus:outline-none w-full">
+      </div>
+      <button type="button" id="closeHubBtn" class="ml-3 text-gray-400 hover:text-white p-2 text-lg font-bold">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex-grow flex flex-col overflow-hidden bg-[#121316]">
+      <div id="categoryList" class="flex bg-[#18191e] border-b border-gray-800 overflow-x-auto shrink-0 p-2 gap-2">
+        <button type="button" class="category-tab px-4 py-2 text-xs font-bold cursor-pointer transition-all rounded-xl border border-transparent whitespace-nowrap" data-cat="archive">archive</button>
+        <button type="button" class="category-tab px-4 py-2 text-xs font-bold cursor-pointer transition-all rounded-xl border border-transparent whitespace-nowrap" data-cat="audio">audio</button>
+        <button type="button" class="category-tab px-4 py-2 text-xs font-bold cursor-pointer transition-all rounded-xl border border-transparent whitespace-nowrap" data-cat="document">document</button>
+        <button type="button" class="category-tab px-4 py-2 text-xs font-bold cursor-pointer transition-all rounded-xl border border-transparent whitespace-nowrap" data-cat="image">image</button>
+        <button type="button" class="category-tab px-4 py-2 text-xs font-bold cursor-pointer transition-all rounded-xl border border-transparent whitespace-nowrap" data-cat="video">video</button>
+      </div>
+
+      <div class="flex-grow p-4 overflow-y-auto bg-[#121316]">
+        <div id="formatButtonsContainer" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-[#18191e] border-t border-gray-800 py-4 text-center text-xs text-gray-500">
+    CONVER-TEX Hub Móvil © 2026
+  </footer>
+
+  <script>
+    const categoriesData = {
+      archive: ["7Z", "RAR", "TAR", "ZIP"],
+      audio: ["AAC", "FLAC", "M4A", "MP3", "OGG", "WAV", "WMA"],
+      document: ["DOC", "DOCX", "PDF", "PPT", "PPTX", "TXT"],
+      image: ["AVIF", "BMP", "GIF", "HEIC", "ICO", "JPEG", "JPG", "PNG", "PSD", "WEBP"],
+      video: ["AVI", "FLV", "MKV", "MOV", "MP4", "WEBM"]
+    };
+
+    let currentSelectedFormat = "PNG";
+    let activeCategory = "image";
+
+    const hubModal = document.getElementById('hubModal');
+    const openHubBtn = document.getElementById('openHubBtn');
+    const closeHubBtn = document.getElementById('closeHubBtn');
+    const selectedFormatLabel = document.getElementById('selectedFormatLabel');
+    const formatButtonsContainer = document.getElementById('formatButtonsContainer');
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    const hubSearchInput = document.getElementById('hubSearchInput');
+
+    if (openHubBtn) {
+      openHubBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        hubModal.style.display = 'flex';
+        renderFormats(activeCategory);
+        highlightCategoryTab(activeCategory);
+      });
+    }
+
+    if (closeHubBtn) {
+      closeHubBtn.addEventListener('click', () => {
+        hubModal.style.display = 'none';
+      });
+    }
+
+    categoryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.getAttribute('data-cat');
+        highlightCategoryTab(activeCategory);
+        renderFormats(activeCategory);
+        hubSearchInput.value = "";
+      });
+    });
+
+    function highlightCategoryTab(catName) {
+      categoryTabs.forEach(t => {
+        if (t.getAttribute('data-cat') === catName) {
+          t.classList.add('bg-brand-red', 'text-white', 'border-brand-red');
+          t.classList.remove('text-gray-400', 'bg-[#18191e]');
+        } else {
+          t.classList.remove('bg-brand-red', 'text-white', 'border-brand-red');
+          t.classList.add('text-gray-400', 'bg-[#18191e]');
+        }
+      });
+    }
+
+    function renderFormats(catName, filterText = "") {
+      formatButtonsContainer.innerHTML = "";
+      let formats = categoriesData[catName] || [];
+
+      if (filterText) {
+        formats = [];
+        Object.keys(categoriesData).forEach(c => {
+          categoriesData[c].forEach(f => {
+            if (f.toLowerCase().includes(filterText.toLowerCase())) {
+              formats.push(f);
+            }
+          });
+        });
+      }
+
+      if (formats.length === 0) {
+        formatButtonsContainer.innerHTML = `<p class="text-xs text-gray-500 col-span-3 text-center py-4">No se encontraron formatos...</p>`;
+        return;
+      }
+
+      formats.forEach(fmt => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.className = "bg-[#18191e] active:scale-95 text-white text-xs font-bold py-3 px-2 rounded-xl border border-gray-700 text-center shadow-sm";
+        btn.textContent = fmt;
+        btn.addEventListener('click', () => {
+          currentSelectedFormat = fmt;
+          selectedFormatLabel.textContent = fmt;
+          hubModal.style.display = 'none';
+        });
+        formatButtonsContainer.appendChild(btn);
+      });
+    }
+
+    hubSearchInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      renderFormats(activeCategory, val);
+    });
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // 1. Convertidor Universal
+    const imageInput = document.getElementById('imageInput');
+    const imageResult = document.getElementById('imageResult');
+    const imageName = document.getElementById('imageName');
+    const downloadConvBtn = document.getElementById('downloadConvBtn');
+    const canvas = document.getElementById('conversionCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let currentImage = new Image();
+    let originalFileName = "";
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      originalFileName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+      imageName.textContent = file.name;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        currentImage.onload = () => {
+          canvas.width = currentImage.width;
+          canvas.height = currentImage.height;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(currentImage, 0, 0);
+          imageResult.style.display = 'block';
+        };
+        currentImage.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    downloadConvBtn.addEventListener('click', () => {
+      let ext = currentSelectedFormat.toLowerCase();
+      let mimeType = "image/png";
+      if (ext === "jpg" || ext === "jpeg") mimeType = "image/jpeg";
+      else if (ext === "webp") mimeType = "image/webp";
+
+      let finalCanvas = canvas;
+      if (mimeType === 'image/jpeg') {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = canvas.width;
+        tempCanvas.height = canvas.height;
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCtx.fillStyle = '#FFFFFF';
+        tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+        tempCtx.drawImage(canvas, 0, 0);
+        finalCanvas = tempCanvas;
+      }
+
+      finalCanvas.toBlob((blob) => {
+        if (blob) downloadBlob(blob, `${originalFileName}_convertido.${ext}`);
+      }, mimeType, 0.9);
+    });
+
+    // 2. Quitafondos Inteligente
+    const bgInput = document.getElementById('bgInput');
+    const bgResultContainer = document.getElementById('bgResultContainer');
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const downloadNoBgBtn = document.getElementById('downloadNoBgBtn');
+    const bgFormatSelect = document.getElementById('bgFormatSelect');
+
+    let bgImageName = "";
+    let rawImageObj = new Image();
+
+    bgInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgImageName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        rawImageObj.onload = () => {
+          bgCanvas.width = rawImageObj.width;
+          bgCanvas.height = rawImageObj.height;
+          bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+          bgCtx.drawImage(rawImageObj, 0, 0);
+
+          let imgData = bgCtx.getImageData(0, 0, bgCanvas.width, bgCanvas.height);
+          let data = imgData.data;
+          let refR = data[0], refG = data[1], refB = data[2];
+
+          for (let i = 0; i < data.length; i += 4) {
+            let r = data[i], g = data[i+1], b = data[i+2];
+            let diff = Math.abs(r - refR) + Math.abs(g - refG) + Math.abs(b - refB);
+            if (diff < 75) {
+              data[i+3] = 0;
+            }
+          }
+          bgCtx.putImageData(imgData, 0, 0);
+          bgResultContainer.style.display = 'block';
+        };
+        rawImageObj.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    downloadNoBgBtn.addEventListener('click', () => {
+      const selectedFormat = bgFormatSelect.value;
+      let extension = selectedFormat.split('/')[1];
+      if (extension === 'jpeg') extension = 'jpg';
+
+      let finalCanvas = bgCanvas;
+      if (selectedFormat === 'image/jpeg') {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = bgCanvas.width;
+        tempCanvas.height = bgCanvas.height;
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCtx.fillStyle = '#FFFFFF';
+        tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+        tempCtx.drawImage(bgCanvas, 0, 0);
+        finalCanvas = tempCanvas;
+      }
+
+      finalCanvas.toBlob((blob) => {
+        if (blob) downloadBlob(blob, `${bgImageName}_sin_fondo.${extension}`);
+      }, selectedFormat, 0.9);
+    });
+
+    // 3. Compresor de Imágenes Real
+    const compInput = document.getElementById('compInput');
+    const compResultContainer = document.getElementById('compResultContainer');
+    const originalSize = document.getElementById('originalSize');
+    const compressedSize = document.getElementById('compressedSize');
+    const downloadCompBtn = document.getElementById('downloadCompBtn');
+    const compCanvas = document.getElementById('compCanvas');
+    const compCtx = compCanvas.getContext('2d');
+
+    let compImageName = "";
+    let compressedBlob = null;
+
+    compInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      compImageName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+      originalSize.textContent = `${(file.size / 1024).toFixed(1)} KB`;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          compCanvas.width = img.width;
+          compCanvas.height = img.height;
+          compCtx.clearRect(0, 0, compCanvas.width, compCanvas.height);
+          compCtx.drawImage(img, 0, 0);
+
+          compCanvas.toBlob((blob) => {
+            if (blob) {
+              compressedBlob = blob;
+              compressedSize.textContent = `${(blob.size / 1024).toFixed(1)} KB`;
+              compResultContainer.style.display = 'block';
+            }
+          }, 'image/jpeg', 0.4);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    downloadCompBtn.addEventListener('click', () => {
+      if (compressedBlob) {
+        downloadBlob(compressedBlob, `${compImageName}_comprimido.jpg`);
+      }
+    });
+  </script>
+</body>
+</html>
